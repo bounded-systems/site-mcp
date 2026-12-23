@@ -180,7 +180,7 @@ npm run typecheck
 ## Publishing
 
 **One tag publishes the same version to three registries, mirrored.** Pushing a
-`v*` tag runs [`publish.yml`](./.github/workflows/publish.yml), which fans out to:
+`v*` tag runs [`release.yml`](./.github/workflows/release.yml), which fans out to:
 
 | # | Registry | Identifier | Auth |
 | - | -------- | ---------- | ---- |
@@ -217,7 +217,7 @@ three (JSR, MCP Registry) are pure repo-link / OIDC — no tokens are minted.
 3. Choose **GitHub Actions** and enter:
    - **Organization / user:** `bounded-systems`
    - **Repository:** `site-mcp`
-   - **Workflow filename:** `publish.yml`  ← (was `publish-npm.yml`)
+   - **Workflow filename:** `release.yml`  ← (was `publish-npm.yml`)
    - **Environment:** *(leave blank)*
 4. Save. No token is generated or stored anywhere. Ensure the package's
    publishing-access policy allows automation/OIDC (trusted publishers satisfy 2FA).
@@ -237,7 +237,7 @@ The `io.github.bounded-systems/*` namespace is **auto-authorized via GitHub OIDC
 because this repo lives under `github.com/bounded-systems`, `mcp-publisher login
 github-oidc` proves ownership of the namespace from the Actions run itself.
 There is **no** registry-side claim/consent/linking step to do in advance — the
-first `publish.yml` run authenticates and registers the server on its own.
+first `release.yml` run authenticates and registers the server on its own.
 (Package-ownership of the npm entry is proven separately by the `mcpName` field;
 see the note above.)
 
@@ -250,7 +250,7 @@ see the note above.)
 git tag v0.1.0 && git push origin v0.1.0
 ```
 
-That one `v*` tag triggers `publish.yml` → npm + JSR + MCP Registry, all at the
+That one `v*` tag triggers `release.yml` → npm + JSR + MCP Registry, all at the
 same version. You can also run it from the Actions tab via **workflow_dispatch**
 (which reuses the `package.json` version in place of a tag).
 
