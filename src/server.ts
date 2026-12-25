@@ -20,7 +20,7 @@ import {
 } from "./catalog.js";
 import { siteVerbs } from "./verbs.js";
 
-const PKG_VERSION = "0.2.0";
+const PKG_VERSION = "0.3.0";
 
 interface PostItem {
   slug?: string;
