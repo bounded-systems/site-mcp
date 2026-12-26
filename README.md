@@ -171,7 +171,7 @@ The core enforces:
 ## Development
 
 ```bash
-npm install         # resolves @bounded-systems/static-mcp (npm) + verbspec (JSR bridge)
+npm install         # resolves @bounded-systems/static-mcp + verbspec (both via the JSR bridge)
 npm run build       # tsc → dist/
 npm test            # node --test via tsx (server + CLI; no network)
 npm run typecheck
@@ -190,7 +190,7 @@ npm run typecheck
 
 There are **no long-lived secrets** — every registry authenticates with the
 job's short-lived GitHub Actions OIDC token (`id-token: write`). npm needs
-npm ≥ 11.5 (the workflow upgrades npm to guarantee this).
+npm ≥ 11.5 (the workflow asserts this; it does not install npm).
 
 > [!IMPORTANT]
 > **Versions must stay in sync.** The release version lives in **four** places
@@ -218,7 +218,7 @@ three (JSR, MCP Registry) are pure repo-link / OIDC — no tokens are minted.
    - **Organization / user:** `bounded-systems`
    - **Repository:** `site-mcp`
    - **Workflow filename:** `release.yml`  ← (was `publish-npm.yml`)
-   - **Environment:** *(leave blank)*
+   - **Environment:** `npm-publish`
 4. Save. No token is generated or stored anywhere. Ensure the package's
    publishing-access policy allows automation/OIDC (trusted publishers satisfy 2FA).
 
