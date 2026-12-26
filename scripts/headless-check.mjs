@@ -27,7 +27,7 @@ console.log("profile read verified:", JSON.stringify(read._meta?.verification));
 
 await client.close();
 
-const ok = tools.join() === "get_conformance,get_post,list_posts" &&
+const ok = tools.join() === "get_conformance,get_corpus,get_post,list_posts" &&
   resources.includes("site://profile") &&
   meta?.matchedSignedManifest === true &&
   !(call.isError ?? false);
