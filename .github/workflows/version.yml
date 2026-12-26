@@ -13,6 +13,6 @@ permissions:
 
 jobs:
   version:
-    uses: bounded-systems/mint/.github/workflows/version.yml@d8d6782ec4970b6ec4f027fedbce76202bfc79b9 # mint main @ mint#54
+    uses: bounded-systems/mint/.github/workflows/version.yml@91a938d0608843f427807066afbbf85e1715f23b # mint main @ mint#54
     with:
       ref: d8d6782ec4970b6ec4f027fedbce76202bfc79b9
